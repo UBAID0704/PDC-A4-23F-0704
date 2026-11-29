@@ -129,7 +129,7 @@ f = (1/S - 1/p)/(1 - 1/p) is 0.38 at p = 4 and 0.65 at p = 2 and p = 8 for n = 1
 Amdahl's law the maximum speedup is 1/f, about 2.6x at f = 0.38, which matches the observed
 flattening of the speedup curve far below the ideal line. This f is an effective serial
 fraction: it includes real serial work (splitting, merging) and also overhead and memory
-limits, so the parallel fraction (1 - f) is only about 35-60%. The curve flattens and then
+limits, so the parallel fraction(1 - f) is only about 35-60%. The curve flattens and then
 drops because the problem is not strongly scalable: the program is weakly scalable only if
 n is increased together with p. The workload suits parallelism poorly; compute-heavy
 workloads (primes, Monte-Carlo) would give much better speedup.
