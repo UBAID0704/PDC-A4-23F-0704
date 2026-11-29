@@ -1,8 +1,3 @@
-"""Part A: Serial vs parallel SUM OF n NUMBERS (Option 1), timing loop.
-
-Run end-to-end with:  python src/main.py
-Writes results/raw_timings.csv, then calls metrics.py and plot.py.
-"""
 import csv
 import os
 import statistics
@@ -20,11 +15,10 @@ WORKLOAD = "sum"
 SIZES = [10**6, 10**7, 10**8]
 PROCS = [1, 2, 4, 8]
 REPEATS = 5
-CHUNK = 1 << 20  # keeps memory small and inside CPU cache
+CHUNK = 1 << 20
 
 
 def sum_range(bounds):
-    """Sum the integers in [lo, hi) using cache-sized numpy blocks."""
     lo, hi = bounds
     total = 0
     for s in range(lo, hi, CHUNK):
@@ -33,7 +27,6 @@ def sum_range(bounds):
 
 
 def serial_sum(n):
-    """Fastest single-threaded version (T_S): vectorised, blocked numpy."""
     return sum_range((0, n))
 
 
@@ -65,8 +58,6 @@ def run_all():
             rows.append(("serial", n, 1, r, t))
         print(f"n={n:>11,} serial   median={statistics.median(serial_times):.5f}s")
     for p in PROCS:
-        # Pool is created once per p and warmed up, so timings measure the
-        # parallel computation + dispatch/merge overhead, not process start-up.
         with Pool(p) as pool:
             pool.map(sum_range, [(0, 1000)] * p)
             for n in SIZES:
