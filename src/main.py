@@ -38,12 +38,10 @@ def split(n, p):
 def parallel_sum(pool, n, p):
     return sum(pool.map(sum_range, split(n, p), chunksize=1))
 
-
 def timed(fn, *args):
     t0 = time.perf_counter()
     result = fn(*args)
     return result, time.perf_counter() - t0
-
 
 def run_all():
     os.makedirs(RESULTS, exist_ok=True)
