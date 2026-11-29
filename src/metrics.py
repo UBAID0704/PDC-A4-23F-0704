@@ -1,4 +1,3 @@
-"""Part B: Metrics engine. Reads results/raw_timings.csv -> results/metrics.csv"""
 import math
 import os
 
