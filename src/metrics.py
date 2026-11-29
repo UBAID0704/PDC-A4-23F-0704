@@ -26,7 +26,7 @@ def total_overhead(p, t_p, t_s):
 
 
 def serial_fraction(s, p):
-    """Karp-Flatt / Amdahl serial fraction; undefined for p = 1."""
+   
     if p == 1:
         return float("nan")
     return (1 / s - 1 / p) / (1 - 1 / p)
