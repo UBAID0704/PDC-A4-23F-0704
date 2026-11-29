@@ -1,4 +1,3 @@
-"""Part C: Automated visualization. Reads results/metrics.csv -> figures/*.png"""
 import os
 
 import matplotlib
